@@ -1,0 +1,106 @@
+openapi: 3.0.4
+info:
+  title: Patent Status
+  description: >-
+    Patent Status tells you whether a US patent is in force, expired or lapsed
+    for unpaid maintenance fees, with its estimated expiration date and how it
+    was worked out (filing date, parent applications, term adjustment), the
+    maintenance fees paid and the next one due. Paid plans add the full fee
+    event history. Automated estimate from USPTO data; not legal advice.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/patentstatus:
+    get:
+      summary: Patent Status
+      description: >-
+        Whether a US patent is in force, expired or lapsed, with its estimated
+        expiration date and maintenance fees
+      operationId: patentstatus
+      parameters:
+        - name: patent
+          in: query
+          schema:
+            type: string
+          required: true
+          description: US patent number, for example 9876543, US 9,876,543 B2 or D987654
+          example: '6285999'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  patentNumber: '6285999'
+                  type: utility
+                  title: Method for node ranking in a linked database
+                  grantDate: '2001-09-04'
+                  filingDate: '1998-01-09'
+                  priorityDate: null
+                  status: expired
+                  inForce: false
+                  expirationDate: '2018-01-09'
+                  expirationBasis: 20 years from the filing date
+                  termAdjustmentDays: 0
+                  terminalDisclaimer: false
+                  maintenanceFeesRequired: true
+                  feesPaid:
+                    - feeYear: 4
+                      paidOn: '2005-03-04'
+                    - feeYear: 8
+                      paidOn: '2009-03-02'
+                    - feeYear: 12
+                      paidOn: '2013-02-25'
+                  nextFeeDue: null
+                  lapsedOn: null
+                  events:
+                    - code: M1551
+                      date: '2005-03-04'
+                      description: Maintenance fee paid, 4th year
+                    - code: M1552
+                      date: '2009-03-02'
+                      description: Maintenance fee paid, 8th year
+                    - code: M1553
+                      date: '2013-02-25'
+                      description: Maintenance fee paid, 12th year
+                  dataAsOf:
+                    patents: '2026-11-24'
+                    maintenanceFees: '2026-11-23'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
