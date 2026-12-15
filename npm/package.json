@@ -1,6 +1,6 @@
 {
   "name": "@apiverve/patentstatus",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "description": "Patent Status tells you whether a US patent is in force, expired or lapsed for unpaid maintenance fees, with its estimated expiration date and how it was worked out (filing date, parent applications, term adjustment), the maintenance fees paid and the next one due. Paid plans add the full fee event history. Automated estimate from USPTO data; not legal advice.",
   "main": "index.js",
   "types": "index.d.ts",
